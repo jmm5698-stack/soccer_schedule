@@ -1,6 +1,8 @@
-name: soccer_shedule2
-description: "A new Flutter project."
+name: soccer_schedule
+description: A new Flutter project.
+
 publish_to: 'none'
+
 version: 1.0.0+1
 
 environment:
@@ -9,31 +11,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
-  shared_preferences: ^2.2.2
-  pdf: ^3.10.8
+  cupertino_icons: ^1.0.6
+  pdf: ^3.10.7
   printing: ^5.11.1
-  universal_html: ^2.2.4  # ← これを追加
+  shared_preferences: ^2.2.2
+  universal_html: ^2.2.4
+  share_plus: ^10.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
-  flutter_launcher_icons: ^0.14.3
-
-flutter_launcher_icons:
-  android: true
-  ios: true
-  image_path: "assets/icon/soccer_icon.png"
+  flutter_lints: ^5.0.0
 
 flutter:
   uses-material-design: true
-
-  assets:
-    - assets/fonts/NotoSansJP-Regular.ttf
-    - assets/icon/
-
-  # fonts:
-  #   - family: NotoSansJP
-  #     fonts:
-  #       - asset: assets/fonts/NotoSansJP-Regular.ttf

@@ -1,11 +1,11 @@
 {
-    "name": "soccer_shedule2",
-    "short_name": "soccer_shedule2",
+    "name": "サッカースケジュール",
+    "short_name": "サッカー予定表",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "サッカー部の練習・イベント予定表アプリ",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

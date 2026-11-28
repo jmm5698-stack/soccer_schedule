@@ -8,6 +8,7 @@ import 'package:printing/printing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:universal_html/html.dart' as html;
+import 'package:share_plus/share_plus.dart';
 
 void main() {
   runApp(const MyApp());
@@ -933,7 +934,7 @@ class _EventScreenState extends State<EventScreen> {
             TextField(
               controller: timeController,
               decoration: const InputDecoration(
-                labelText: '時（例: 10:00開始, 13:00-15:00）',
+                labelText: '時間（例: 10:00開始, 13:00-15:00）',
               ),
             ),
             const SizedBox(height: 16),
@@ -1271,7 +1272,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
     );
   }
 
-  // ==================== プレビュー ====================
   Widget _buildPreview() {
     final months = <String>[];
     for (final item in scheduleData!) {
@@ -1489,7 +1489,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
     return TableRow(
       decoration: BoxDecoration(color: bg),
       children: [
-        // 日
         Container(
           padding: const EdgeInsets.all(3),
           alignment: Alignment.center,
@@ -1500,7 +1499,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
             style: TextStyle(fontSize: 10, color: wdColor),
           ),
         ),
-        // 曜（祝日名を表示、FittedBoxで自動縮小）
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
           alignment: Alignment.center,
@@ -1524,7 +1522,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
                   style: TextStyle(fontSize: 9, color: wdColor),
                 ),
         ),
-        // 低学年練習（タップ可能）
         GestureDetector(
           onTap: () => _editPracticeCellGroup(context, d, 'lower', practice),
           behavior: HitTestBehavior.opaque,
@@ -1536,7 +1533,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
             child: _practiceCellContent(lowerPractice),
           ),
         ),
-        // 高学年練習（タップ可能）
         GestureDetector(
           onTap: () => _editPracticeCellGroup(context, d, 'upper', practice),
           behavior: HitTestBehavior.opaque,
@@ -1548,7 +1544,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
             child: _practiceCellContent(upperPractice),
           ),
         ),
-        // イベント列（タップ可能）
         GestureDetector(
           onTap: () => _editEventCellMerged(context, d, allEvents),
           behavior: HitTestBehavior.opaque,
@@ -1655,7 +1650,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
     );
   }
 
-  // ==================== 練習入力（グルプ単位） ====================
   Future<void> _editPracticeCellGroup(
     BuildContext context,
     DateTime date,
@@ -1725,7 +1719,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
     }
   }
 
-  // ==================== イベント入力（学年範囲指定） ====================
   Future<void> _editEventCellMerged(
     BuildContext context,
     DateTime date,
@@ -2007,7 +2000,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
     );
   }
 
-  // ==================== 生成 ====================
   Future<void> _generate() async {
     setState(() => isLoading = true);
     final prefs = await SharedPreferences.getInstance();
@@ -2121,7 +2113,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
     });
   }
 
-  // ==================== PDF ====================
   Future<pw.Document> _buildPdf() async {
     final fontData = await rootBundle.load(
       'assets/fonts/NotoSansJP-Regular.ttf',
@@ -2426,7 +2417,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
     );
   }
 
-  // ==================== プレビュー・共有 ====================
   Future<void> _previewPdf() async {
     setState(() => isLoading = true);
     try {
@@ -2434,13 +2424,11 @@ class _PreviewScreenState extends State<PreviewScreen> {
       final bytes = await pdf.save();
 
       if (kIsWeb) {
-        // Web 版: 別タブで開く
         final blob = html.Blob([bytes], 'application/pdf');
         final url = html.Url.createObjectUrlFromBlob(blob);
         html.window.open(url, '_blank');
         html.Url.revokeObjectUrl(url);
       } else {
-        // Android / iOS 版
         await Printing.layoutPdf(
           format: PdfPageFormat.a4.landscape,
           onLayout: (format) => bytes,
@@ -2461,24 +2449,18 @@ class _PreviewScreenState extends State<PreviewScreen> {
     try {
       final pdf = await _buildPdf();
       final bytes = await pdf.save();
+      final filename =
+          'soccer_schedule_${selectedYear}_${selectedStartMonth}.pdf';
 
       if (kIsWeb) {
-        // Web 版: PDF をダウンロード
-        final blob = html.Blob([bytes], 'application/pdf');
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        final anchor = html.AnchorElement(href: url)
-          ..setAttribute(
-            'download',
-            'soccer_schedule_${selectedYear}_${selectedStartMonth}.pdf',
-          )
-          ..click();
-        html.Url.revokeObjectUrl(url);
-      } else {
-        // Android / iOS 版: 共有
-        await Printing.sharePdf(
-          bytes: bytes,
-          filename: 'soccer_schedule_${selectedYear}_${selectedStartMonth}.pdf',
+        final xFile = XFile.fromData(
+          bytes,
+          name: filename,
+          mimeType: 'application/pdf',
         );
+        await Share.shareXFiles([xFile], text: 'サッカースケジュール');
+      } else {
+        await Printing.sharePdf(bytes: bytes, filename: filename);
       }
     } catch (e) {
       if (mounted) {
