@@ -2044,11 +2044,11 @@ class _PreviewScreenState extends State<PreviewScreen> {
     var werList = prefs.getStringList('weekend_rules_v2') ?? [];
     if (werList.isEmpty) {
       werList = [
-        '{"weekday":6,"weekNumber":1,"lowerTime":"AM","upperTime":"PM","enabled":true}',
+        '{"weekday":6,"weekNumber":1,"lowerTime":"PM","upperTime":"AM","enabled":true}',
         '{"weekday":7,"weekNumber":2,"lowerTime":"AM","upperTime":"PM","enabled":true}',
-        '{"weekday":6,"weekNumber":3,"lowerTime":"AM","upperTime":null,"enabled":true}',
-        '{"weekday":7,"weekNumber":3,"lowerTime":null,"upperTime":"PM","enabled":true}',
-        '{"weekday":6,"weekNumber":4,"lowerTime":"PM","upperTime":null,"enabled":true}',
+        '{"weekday":6,"weekNumber":3,"lowerTime":null,"upperTime":"AM","enabled":true}',
+        '{"weekday":7,"weekNumber":3,"lowerTime":"PM","upperTime":null,"enabled":true}',
+        '{"weekday":6,"weekNumber":4,"lowerTime":null,"upperTime":"PM","enabled":true}',
         '{"weekday":7,"weekNumber":4,"lowerTime":"AM","upperTime":"PM","enabled":true}',
         '{"weekday":6,"weekNumber":5,"lowerTime":"AM","upperTime":null,"enabled":true}',
       ];
