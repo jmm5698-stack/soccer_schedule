@@ -1616,7 +1616,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
       style: const TextStyle(
         fontSize: 10,
         fontWeight: FontWeight.bold,
-        color: Colors.green,
+        color: Colors.black,
       ),
       textAlign: TextAlign.center,
     );
@@ -2406,7 +2406,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
                   lowerPractice,
                   style: lowerPractice == 'なし'
                       ? textStyle.copyWith(color: PdfColors.grey600)
-                      : boldStyle.copyWith(color: PdfColors.green800),
+                      : boldStyle.copyWith(color: PdfColors.black),
                   textAlign: pw.TextAlign.center,
                 )
               : pw.SizedBox.shrink(),
@@ -2418,7 +2418,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
                   upperPractice,
                   style: upperPractice == 'なし'
                       ? textStyle.copyWith(color: PdfColors.grey600)
-                      : boldStyle.copyWith(color: PdfColors.green800),
+                      : boldStyle.copyWith(color: PdfColors.black),
                   textAlign: pw.TextAlign.center,
                 )
               : pw.SizedBox.shrink(),
