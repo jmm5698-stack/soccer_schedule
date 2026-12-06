@@ -429,14 +429,14 @@ class _WeekendRuleScreenState extends State<WeekendRuleScreen> {
     if (lower != null) lowerGrades = lower;
     if (upper != null) upperGrades = upper;
 
-    final list = prefs.getStringList('weekend_rules') ?? [];
+    final list = prefs.getStringList('weekend_rules_v2') ?? [];
     if (list.isEmpty) {
       rules = [
         {
           'weekday': 6,
           'weekNumber': 1,
-          'lowerTime': 'AM',
-          'upperTime': 'PM',
+          'lowerTime': 'PM',
+          'upperTime': 'AM',
           'enabled': true,
         },
         {
@@ -449,22 +449,22 @@ class _WeekendRuleScreenState extends State<WeekendRuleScreen> {
         {
           'weekday': 6,
           'weekNumber': 3,
-          'lowerTime': 'AM',
-          'upperTime': null,
+          'lowerTime': null,
+          'upperTime': 'AM',
           'enabled': true,
         },
         {
           'weekday': 7,
           'weekNumber': 3,
-          'lowerTime': null,
-          'upperTime': 'PM',
+          'lowerTime': 'PM',
+          'upperTime': null,
           'enabled': true,
         },
         {
           'weekday': 6,
           'weekNumber': 4,
-          'lowerTime': 'PM',
-          'upperTime': null,
+          'lowerTime': null,
+          'upperTime': 'PM',
           'enabled': true,
         },
         {
@@ -491,7 +491,7 @@ class _WeekendRuleScreenState extends State<WeekendRuleScreen> {
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(
-      'weekend_rules',
+      'weekend_rules_v2',
       rules.map((r) => jsonEncode(r)).toList(),
     );
     await prefs.setStringList('weekend_lower_grades', lowerGrades);
@@ -2041,7 +2041,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
         [
           '{"grades":["1年生","2年生","3年生","4年生","5年生","6年生"],"weekdays":[2,4],"time":"放課後","enabled":true}',
         ];
-    var werList = prefs.getStringList('weekend_rules') ?? [];
+    var werList = prefs.getStringList('weekend_rules_v2') ?? [];
     if (werList.isEmpty) {
       werList = [
         '{"weekday":6,"weekNumber":1,"lowerTime":"AM","upperTime":"PM","enabled":true}',
