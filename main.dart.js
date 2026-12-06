@@ -115620,11 +115620,11 @@ l=m.li("weekend_lower_grades")
 k=m.li("weekend_upper_grades")
 if(l!=null)q.e=l
 if(k!=null)q.f=k
-p=m.li("weekend_rules")
+p=m.li("weekend_rules_v2")
 if(p==null)p=B.b([],t.s)
 if(p.length===0){o=t.N
 n=t.z
-q.Q=B.b([B.al(["weekday",6,"weekNumber",1,"lowerTime","AM","upperTime","PM","enabled",!0],o,n),B.al(["weekday",7,"weekNumber",2,"lowerTime","AM","upperTime","PM","enabled",!0],o,n),B.al(["weekday",6,"weekNumber",3,"lowerTime","AM","upperTime",null,"enabled",!0],o,n),B.al(["weekday",7,"weekNumber",3,"lowerTime",null,"upperTime","PM","enabled",!0],o,n),B.al(["weekday",6,"weekNumber",4,"lowerTime","PM","upperTime",null,"enabled",!0],o,n),B.al(["weekday",7,"weekNumber",4,"lowerTime","AM","upperTime","PM","enabled",!0],o,n),B.al(["weekday",6,"weekNumber",5,"lowerTime","AM","upperTime",null,"enabled",!0],o,n)],t.H7)}else{o=B.W(p).i("X<1,aE<t,@>>")
+q.Q=B.b([B.al(["weekday",6,"weekNumber",1,"lowerTime","PM","upperTime","AM","enabled",!0],o,n),B.al(["weekday",7,"weekNumber",2,"lowerTime","AM","upperTime","PM","enabled",!0],o,n),B.al(["weekday",6,"weekNumber",3,"lowerTime",null,"upperTime","AM","enabled",!0],o,n),B.al(["weekday",7,"weekNumber",3,"lowerTime","PM","upperTime",null,"enabled",!0],o,n),B.al(["weekday",6,"weekNumber",4,"lowerTime",null,"upperTime","PM","enabled",!0],o,n),B.al(["weekday",7,"weekNumber",4,"lowerTime","AM","upperTime","PM","enabled",!0],o,n),B.al(["weekday",6,"weekNumber",5,"lowerTime","AM","upperTime",null,"enabled",!0],o,n)],t.H7)}else{o=B.W(p).i("X<1,aE<t,@>>")
 o=B.F(new B.X(p,new B.aGl(),o),o.i("aq.E"))
 q.Q=o}q.a4(new B.aGm())
 return B.P(null,r)}})
@@ -115638,7 +115638,7 @@ o=q.Q
 n=B.W(o).i("X<1,t>")
 o=B.F(new B.X(o,new B.aGn(),n),n.i("aq.E"))
 s=3
-return B.N(p.ml("StringList","weekend_rules",o),$async$dw)
+return B.N(p.ml("StringList","weekend_rules_v2",o),$async$dw)
 case 3:s=4
 return B.N(p.ml("StringList","weekend_lower_grades",q.e),$async$dw)
 case 4:s=5
@@ -116345,7 +116345,7 @@ return B.N(B.fT(),$async$Bp)
 case 2:p=c9
 o=p.li("weekday_rules")
 if(o==null)o=B.b(['{"grades":["1\u5e74\u751f","2\u5e74\u751f","3\u5e74\u751f","4\u5e74\u751f","5\u5e74\u751f","6\u5e74\u751f"],"weekdays":[2,4],"time":"\u653e\u8ab2\u5f8c","enabled":true}'],t.s)
-n=p.li("weekend_rules")
+n=p.li("weekend_rules_v2")
 if(n==null)n=B.b([],t.s)
 if(n.length===0)n=B.b(['{"weekday":6,"weekNumber":1,"lowerTime":"AM","upperTime":"PM","enabled":true}','{"weekday":7,"weekNumber":2,"lowerTime":"AM","upperTime":"PM","enabled":true}','{"weekday":6,"weekNumber":3,"lowerTime":"AM","upperTime":null,"enabled":true}','{"weekday":7,"weekNumber":3,"lowerTime":null,"upperTime":"PM","enabled":true}','{"weekday":6,"weekNumber":4,"lowerTime":"PM","upperTime":null,"enabled":true}','{"weekday":7,"weekNumber":4,"lowerTime":"AM","upperTime":"PM","enabled":true}','{"weekday":6,"weekNumber":5,"lowerTime":"AM","upperTime":null,"enabled":true}'],t.s)
 m=p.li("events")
