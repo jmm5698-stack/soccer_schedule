@@ -116337,12 +116337,12 @@ s=3
 return B.N(c.ml("StringList","events",p),$async$u_)
 case 3:return B.P(null,r)}})
 return B.Q($async$u_,r)},
-Bp(){var s=0,r=B.R(t.H),q=this,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7
-var $async$Bp=B.S(function(c8,c9){if(c8===1)return B.O(c9,r)
+Bp(){var s=0,r=B.R(t.H),q=this,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5
+var $async$Bp=B.S(function(c6,c7){if(c6===1)return B.O(c7,r)
 for(;;)switch(s){case 0:q.a4(new B.aBw(q))
 s=2
 return B.N(B.fT(),$async$Bp)
-case 2:p=c9
+case 2:p=c7
 o=p.li("weekday_rules")
 if(o==null)o=B.b(['{"grades":["1\u5e74\u751f","2\u5e74\u751f","3\u5e74\u751f","4\u5e74\u751f","5\u5e74\u751f","6\u5e74\u751f"],"weekdays":[2,4],"time":"\u653e\u8ab2\u5f8c","enabled":true}'],t.s)
 n=p.li("weekend_rules_v2")
@@ -116367,39 +116367,37 @@ a3=a1>12
 a4=a2+(a3?1:0)
 a5=a3?a1-12:a1
 a6=B.bU(B.cv(a4,a5+1,0))
-a7=A.l.aI(a5,2)===0
-for(a8=1;a8<=a6;++a8){a9=B.cv(a4,a5,a8)
-b0=B.uu(a9)
-b1=B.aPQ(a9)
+A.l.aI(a5,2)
+for(a7=1;a7<=a6;++a7){a8=B.cv(a4,a5,a7)
+a9=B.uu(a8)
+b0=B.aPQ(a8)
+b1=B.q(j,e)
 b2=B.q(j,e)
-b3=B.q(j,e)
-if(b1==null){if(b0>=1&&b0<=5)for(a2=i.length,b4=0;b4<i.length;i.length===a2||(0,B.r)(i),++b4){b5=i[b4]
-a3=J.aj(b5)
-if(J.d(a3.h(b5,"enabled"),!1))continue
-if(J.d(a3.h(b5,"time"),"\u306a\u3057"))continue
-if(!J.w5(d.a(a3.h(b5,"weekdays")),b0))continue
-for(b6=J.be(d.a(a3.h(b5,"grades")));b6.t();)b2.l(0,B.b7(b6.gN(b6)),B.b7(a3.h(b5,"time")))}if(b0>=6){b7=A.m.dC((B.bU(a9)-1)/7)+1
-for(a2=h.length,b4=0;b4<h.length;h.length===a2||(0,B.r)(h),++b4){b5=h[b4]
-a3=J.aj(b5)
-if(J.d(a3.h(b5,"enabled"),!1))continue
-if(!J.d(a3.h(b5,"weekday"),b0))continue
-if(!J.d(a3.h(b5,"weekNumber"),b7))continue
-b8=B.cq(a3.h(b5,"lowerTime"))
-b9=B.cq(a3.h(b5,"upperTime"))
-if(a7&&b8!=null&&b9!=null){c0=b9
-b9=b8
-b8=c0}if(b8!=null)for(a3=l.length,c1=0;c1<l.length;l.length===a3||(0,B.r)(l),++c1)b2.l(0,l[c1],b8)
-if(b9!=null)for(a3=k.length,c1=0;c1<k.length;k.length===a3||(0,B.r)(k),++c1)b2.l(0,k[c1],b9)}}}c2=B.cq(a.h(b,"practice_overrides"))
-c3=c.a(A.bA.mF(0,c2==null?"{}":c2,null))
-c4=""+B.aT(a9)+"-"+A.u.hn(A.l.k(B.bb(a9)),2,"0")+"-"+A.u.hn(A.l.k(B.bU(a9)),2,"0")
-a2=J.da(c3)
-if(a2.ah(c3,c4))for(a2=J.w6(c.a(a2.h(c3,c4))),a2=a2.gU(a2);a2.t();){a3=a2.gN(a2)
-b2.l(0,a3.a,a3.b)}for(a2=g.length,b4=0;b4<g.length;g.length===a2||(0,B.r)(g),++b4){c5=g[b4]
-a3=J.aj(c5)
-c6=B.iK(B.b7(a3.h(c5,"date")))
-if(B.aT(c6)===a4&&B.bb(c6)===a5&&B.bU(c6)===a8)for(b6=J.be(d.a(a3.h(c5,"grades")));b6.t();){c7=B.b7(b6.gN(b6))
-b3.l(0,c7,B.al(["name",B.b7(a3.h(c5,"name")),"location",B.b7(a3.h(c5,"location")),"time",B.b7(a3.h(c5,"time"))],j,j))
-b2.I(0,c7)}}f.push(B.al(["date",a9.Gl(),"practice",b2,"events",b3,"holiday",b1],j,e))}}q.a4(new B.aBA(q,f))
+if(b0==null){if(a9>=1&&a9<=5)for(a2=i.length,b3=0;b3<i.length;i.length===a2||(0,B.r)(i),++b3){b4=i[b3]
+a3=J.aj(b4)
+if(J.d(a3.h(b4,"enabled"),!1))continue
+if(J.d(a3.h(b4,"time"),"\u306a\u3057"))continue
+if(!J.w5(d.a(a3.h(b4,"weekdays")),a9))continue
+for(b5=J.be(d.a(a3.h(b4,"grades")));b5.t();)b1.l(0,B.b7(b5.gN(b5)),B.b7(a3.h(b4,"time")))}if(a9>=6){b6=A.m.dC((B.bU(a8)-1)/7)+1
+for(a2=h.length,b3=0;b3<h.length;h.length===a2||(0,B.r)(h),++b3){b4=h[b3]
+a3=J.aj(b4)
+if(J.d(a3.h(b4,"enabled"),!1))continue
+if(!J.d(a3.h(b4,"weekday"),a9))continue
+if(!J.d(a3.h(b4,"weekNumber"),b6))continue
+b7=B.cq(a3.h(b4,"lowerTime"))
+b8=B.cq(a3.h(b4,"upperTime"))
+if(b7!=null)for(a3=l.length,b9=0;b9<l.length;l.length===a3||(0,B.r)(l),++b9)b1.l(0,l[b9],b7)
+if(b8!=null)for(a3=k.length,b9=0;b9<k.length;k.length===a3||(0,B.r)(k),++b9)b1.l(0,k[b9],b8)}}}c0=B.cq(a.h(b,"practice_overrides"))
+c1=c.a(A.bA.mF(0,c0==null?"{}":c0,null))
+c2=""+B.aT(a8)+"-"+A.u.hn(A.l.k(B.bb(a8)),2,"0")+"-"+A.u.hn(A.l.k(B.bU(a8)),2,"0")
+a2=J.da(c1)
+if(a2.ah(c1,c2))for(a2=J.w6(c.a(a2.h(c1,c2))),a2=a2.gU(a2);a2.t();){a3=a2.gN(a2)
+b1.l(0,a3.a,a3.b)}for(a2=g.length,b3=0;b3<g.length;g.length===a2||(0,B.r)(g),++b3){c3=g[b3]
+a3=J.aj(c3)
+c4=B.iK(B.b7(a3.h(c3,"date")))
+if(B.aT(c4)===a4&&B.bb(c4)===a5&&B.bU(c4)===a7)for(b5=J.be(d.a(a3.h(c3,"grades")));b5.t();){c5=B.b7(b5.gN(b5))
+b2.l(0,c5,B.al(["name",B.b7(a3.h(c3,"name")),"location",B.b7(a3.h(c3,"location")),"time",B.b7(a3.h(c3,"time"))],j,j))
+b1.I(0,c5)}}f.push(B.al(["date",a8.Gl(),"practice",b1,"events",b2,"holiday",b0],j,e))}}q.a4(new B.aBA(q,f))
 return B.P(null,r)}})
 return B.Q($async$Bp,r)},
 wu(){var s=0,r=B.R(t.VF),q,p=this,o,n,m,l,k,j,i,h,g
