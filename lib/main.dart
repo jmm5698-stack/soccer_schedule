@@ -2104,11 +2104,12 @@ class _PreviewScreenState extends State<PreviewScreen> {
               if (rule['weekNumber'] != wn) continue;
               String? lt = rule['lowerTime'] as String?;
               String? ut = rule['upperTime'] as String?;
-              if (swap && lt != null && ut != null) {
-                final tmp = lt;
-                lt = ut;
-                ut = tmp;
-              }
+              // 偶数月の入れ替えを一時的に無効化
+              // if (swap && lt != null && ut != null) {
+              //   final tmp = lt;
+              //   lt = ut;
+              //   ut = tmp;
+              // }
               if (lt != null) for (final g in lowerList) practice[g] = lt;
               if (ut != null) for (final g in upperList) practice[g] = ut;
             }
