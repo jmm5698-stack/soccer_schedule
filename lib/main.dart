@@ -1469,17 +1469,17 @@ class _PreviewScreenState extends State<PreviewScreen> {
     final practice = item['practice'] as Map<String, dynamic>;
     final events = item['events'] as Map<String, dynamic>;
 
+    Color wdColor = Colors.black;
     Color? bg;
-    Color wdColor = Colors.black87;
     if (wd == 6) {
-      bg = Colors.blue[50];
       wdColor = Colors.blue;
+      bg = Colors.blue.shade50;
     } else if (wd == 7) {
-      bg = Colors.red[50];
       wdColor = Colors.red;
+      bg = Colors.red.shade50;
     } else if (holidayName != null) {
-      bg = Colors.orange[50];
       wdColor = Colors.orange;
+      bg = Colors.orange.shade50;
     }
 
     final lowerPractice = _aggregatePractice(practice, lowerGrades);
@@ -1716,7 +1716,39 @@ class _PreviewScreenState extends State<PreviewScreen> {
           }
         }
       });
+      await _savePracticeOverride(date, group, result);
     }
+  }
+
+  Future<void> _savePracticeOverride(
+    DateTime date,
+    String group,
+    String? value,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    final overridesStr = prefs.getString('practice_overrides') ?? '{}';
+    final overrides = jsonDecode(overridesStr) as Map<String, dynamic>;
+    final dateKey =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+
+    if (!overrides.containsKey(dateKey)) {
+      overrides[dateKey] = <String, dynamic>{};
+    }
+    final dayMap = overrides[dateKey] as Map<String, dynamic>;
+
+    final targetGrades = group == 'lower' ? lowerGrades : upperGrades;
+
+    if (value == '削除') {
+      for (final g in targetGrades) dayMap.remove(g);
+    } else {
+      for (final g in targetGrades) dayMap[g] = value;
+    }
+
+    if (dayMap.isEmpty) {
+      overrides.remove(dateKey);
+    }
+
+    await prefs.setString('practice_overrides', jsonEncode(overrides));
   }
 
   Future<void> _editEventCellMerged(
@@ -2080,6 +2112,18 @@ class _PreviewScreenState extends State<PreviewScreen> {
               if (lt != null) for (final g in lowerList) practice[g] = lt;
               if (ut != null) for (final g in upperList) practice[g] = ut;
             }
+          }
+        }
+
+        // 練習時間の上書きを適用
+        final overrideStr = prefs.getString('practice_overrides') ?? '{}';
+        final overrides = jsonDecode(overrideStr) as Map<String, dynamic>;
+        final dateKey =
+            '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+        if (overrides.containsKey(dateKey)) {
+          final dayOverrides = overrides[dateKey] as Map<String, dynamic>;
+          for (final entry in dayOverrides.entries) {
+            practice[entry.key] = entry.value;
           }
         }
 
